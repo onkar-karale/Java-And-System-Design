@@ -1,4 +1,4 @@
-package oops;
+package oops.constructors;
 
 // =====================================================================
 // TOPIC 5: JAVA CONSTRUCTORS
@@ -28,6 +28,7 @@ public class Constructors {
         // Once you write any custom constructor, Java stops generating the default one.
         // Default values: int → 0 , double → 0.0 , boolean → false , String -> null , objects → null .
 
+
         // 2. No-argument constructor (sets default initial values)
         // Explicitly written by the developer with zero parameters ( ClassName() ) to enforce custom baseline defaults across new objects.
         public Car() {
@@ -53,30 +54,49 @@ public class Constructors {
     static class Student {
         String name;
         int age;
+        int rollNumber;
 
         // No-argument constructor
         public Student() {
             name = "Unknown";
             age = 0;
+            rollNumber = 0;
         }
 
         // Constructor with one parameter
         public Student(String name) {
             this.name = name;
             age = 0;
+            rollNumber = 0;
         }
 
         // Constructor with two parameters
         public Student(String name, int age) {
             this.name = name;
             this.age = age;
+            rollNumber = 0;
+        }
+
+        // Constructor with three parameters
+        public Student(String name, int age, int rollNumber) {
+            this.name = name;
+            this.age = age;
+            this.rollNumber = rollNumber;
+        }
+
+        // 4. Copy Constructor: Creates a new object as a copy of an existing object.
+        // Copy Constructor (Creates an independent Deep Copy)
+        public Student(Student other) {
+            this.age = other.age;
+            this.rollNumber = other.rollNumber;
+            this.name = other.name;
         }
 
         // Display the student's details
         public void displayDetails() {
             IO.println("Name: " + name);
             IO.println("Age: " + age);
-            IO.println();
+            IO.println("Roll Number: " + rollNumber);
         }
     }
 
@@ -97,6 +117,28 @@ public class Constructors {
         student2.displayDetails();
         Student student3 = new Student("Bob", 20); // Calls constructor with two parameters
         student3.displayDetails();
+        Student student4 = new Student("Charlie", 22, 101); // Calls constructor with three parameters
+        student4.displayDetails();
+        Student student5 = new Student(student4); // Calls copy constructor
+        student5.displayDetails();
+
+        Point t1 = new Point(10, 20);
+        Point br = new Point(6, 2);
+
+        Rectangle r1 = new Rectangle(t1, br);
+        Rectangle r2 = new Rectangle(r1); // Calls copy constructor
+
+        // Mutate the original points
+        t1.x = 100;
+        br.y = 100;
+
+        // Mutate r1's internal points
+        r1.topLeft.x = 999;
+
+        System.out.println("r1 topLeft: (" + r1.topLeft.x + ", " + r1.topLeft.y + ")");
+        System.out.println("r2 topLeft: (" + r2.topLeft.x + ", " + r2.topLeft.y + ")");
+        System.out.println("r1 bottomRight: (" + r1.bottomRight.x + ", " + r1.bottomRight.y + ")");
+        System.out.println("r2 bottomRight: (" + r2.bottomRight.x + ", " + r2.bottomRight.y + ")");
     }
 }
 

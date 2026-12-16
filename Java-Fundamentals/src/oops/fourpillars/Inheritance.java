@@ -78,6 +78,14 @@ public class Inheritance {
         IO.println("Subtraction: " + subtract);
         IO.println("Multiplication: " + multiply);
         IO.println("Division: " + divide);
+
+        Point P = new Point(1, 2);
+        P.display();
+        ThreedPoint Q = new ThreedPoint(1, 2, 3);
+        Q.display();
+
+        Point ref = new ThreedPoint(4, 5, 6); // Upcasting: ThreedPoint object referenced by Point type
+        ref.display(); // Calls ThreedPoint's display() due to dynamic method dispatch
     }
 }
 

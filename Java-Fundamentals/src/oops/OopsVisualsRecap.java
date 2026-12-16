@@ -24,7 +24,7 @@ package oops;
 
 public class OopsVisualsRecap {
 
-    // ABSTRACTION: Contract hiding internal details
+    // ABSTRACTION: Contract hiding internal detailsx
     static abstract class PaymentMethod {
         private final String currency; // ENCAPSULATION: private field
 
