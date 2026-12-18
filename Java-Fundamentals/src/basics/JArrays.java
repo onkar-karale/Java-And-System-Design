@@ -39,7 +39,15 @@ public class JArrays {
 
         IO.println("");
 
-        // 2. CREATING AN ARRAY WITH 'new' (Fixed size with default values)
+        // 2. CREATING AN ARRAY WITH DIFFERENT METHODS:
+        int[] productPrice = {29, 49, 19, 99, 15};
+        System.out.println("Item at index 0: $" + productPrice[0]);
+
+        int[] productPrices;
+        productPrices = new int[]{29, 49, 19, 99, 15};
+        System.out.println("First price: $" + productPrices[0]);
+
+        // With 'new' (Fixed size with default values)
         int[] scores = new int[4]; // Allocates 4 slots, all initialized to 0
         scores[0] = 85;
         scores[1] = 92;
@@ -48,6 +56,7 @@ public class JArrays {
         IO.println("Fixed-size array: " + Arrays.toString(scores));
 
         IO.println("");
+
 
         // 3. LOOPING THROUGH AN ARRAY
         // Method A: Standard 'for' loop (use when you need the index 'i' or want to modify elements)

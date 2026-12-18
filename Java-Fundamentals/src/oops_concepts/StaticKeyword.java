@@ -1,4 +1,4 @@
-package oops;
+package oops_concepts;
 
 // =====================================================================
 // TOPIC: JAVA 'static' KEYWORD & STATIC METHODS

@@ -1,4 +1,4 @@
-package oops.classes_and_objects;
+package oops_concepts.classes_and_objects;
 
 // =====================================================================
 // TOPIC 4: JAVA CLASS CHALLENGE

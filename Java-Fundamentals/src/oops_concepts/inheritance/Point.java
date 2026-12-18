@@ -1,4 +1,4 @@
-package oops.fourpillars;
+package oops_concepts.inheritance;
 
 public class Point {
     protected int x;

@@ -1,4 +1,4 @@
-package oops.constructors;
+package oops_concepts.constructors;
 
 // =====================================================================
 // TOPIC 5: JAVA CONSTRUCTORS
@@ -85,11 +85,13 @@ public class Constructors {
         }
 
         // 4. Copy Constructor: Creates a new object as a copy of an existing object.
+        // It's nothing but a fancy parameterized constructor, instead of passing primitive arguments, we are passing reference variables. It is used to create a deep copy of an object.
         // Copy Constructor (Creates an independent Deep Copy)
         public Student(Student other) {
-            this.age = other.age;
-            this.rollNumber = other.rollNumber;
-            this.name = other.name;
+            this(other.name, other.age, other.rollNumber); // Calls the three-parameter constructor to initialize the new object with values from 'other'
+            // this.age = other.age;
+            // this.rollNumber = other.rollNumber;
+            // this.name = other.name;
         }
 
         // Display the student's details

@@ -1,4 +1,4 @@
-package oops;
+package oops_concepts;
 
 // =====================================================================
 // TOPIC 17: JAVA OOP VISUALS (THE 4 PILLARS IN ONE VIEW)

@@ -1,4 +1,4 @@
-package oops;
+package oops_concepts;
 
 // =====================================================================
 // TOPIC 7: JAVA MODIFIERS (ACCESS & NON-ACCESS MODIFIERS)

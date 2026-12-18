@@ -1,4 +1,4 @@
-package oops.fourpillars;
+package oops_concepts.inheritance;
 
 // =====================================================================
 // TOPIC 10: JAVA INHERITANCE
@@ -84,6 +84,7 @@ public class Inheritance {
         ThreedPoint Q = new ThreedPoint(1, 2, 3);
         Q.display();
 
+        // Polymorphism: a Point reference holding a ThreedPoint
         Point ref = new ThreedPoint(4, 5, 6); // Upcasting: ThreedPoint object referenced by Point type
         ref.display(); // Calls ThreedPoint's display() due to dynamic method dispatch
     }

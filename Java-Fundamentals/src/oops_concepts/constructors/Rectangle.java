@@ -1,4 +1,4 @@
-package oops.constructors;
+package oops_concepts.constructors;
 
 public class Rectangle {
     Point topLeft;
@@ -18,7 +18,8 @@ public class Rectangle {
 
     // Add a constructor with 1 parameter of type Rectangle and Make sure that Rectangle constructors make deep copies.
     public Rectangle(Rectangle other) {
-        this.topLeft = new Point(other.topLeft);
-        this.bottomRight = new Point(other.bottomRight);
+        this(other.topLeft, other.bottomRight); // Calls the two-parameter constructor to initialize the new object with values from 'other'
+        // this.topLeft = new Point(other.topLeft);
+        // this.bottomRight = new Point(other.bottomRight);
     }
 }

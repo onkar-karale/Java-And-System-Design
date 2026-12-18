@@ -1,4 +1,4 @@
-package oops.fourpillars;
+package oops_concepts.inheritance;
 
 public class ThreedPoint extends Point {
     private final int z;
