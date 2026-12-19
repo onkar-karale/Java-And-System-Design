@@ -42,7 +42,7 @@ public class Interface {
         }
     }
 
-    // Multiple Interfaces example
+    // Multiple-level Inheritance Interfaces example
     public interface FirstInterface {
         void myMethod();
     }
