@@ -1,4 +1,4 @@
-package system_design.backend_low_level_design.multithreading_and_concurrency.ch04_synchronization_of_threads.adder_subtractor_problem;
+package system_design.backend_low_level_design.multithreading_and_concurrency.ch04_synchronization_of_threads.synchronization_problem;
 
 public class Subtractor implements Runnable {
     Counter c2; // Reference to the SAME shared Counter object on the Heap
