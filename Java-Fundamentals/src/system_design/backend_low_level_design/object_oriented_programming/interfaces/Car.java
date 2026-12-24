@@ -1,4 +1,4 @@
-package oops_concepts.interfaces;
+    package system_design.backend_low_level_design.object_oriented_programming.interfaces;
 
 // The MusicSystem interface defines the contract. SonyMusicSystem and BoseMusicSystem implement it.
 // Car holds a MusicSystem reference ( ms ) acting as a socket, allowing different music systems to be plugged

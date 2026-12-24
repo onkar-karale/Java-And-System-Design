@@ -1,7 +1,7 @@
-package oops_concepts.interfaces;
+    package system_design.backend_low_level_design.object_oriented_programming.interfaces;
 
 // =====================================================================
-// TOPIC 15: JAVA INTERFACE
+// JAVA INTERFACE:
 // - An interface is a completely "abstract contract" grouping related methods with empty bodies but just a signatures.
 // - Meaning with an interfaces you can only declare methods/functions and their signatures, but you cannot implement them OR define their bodies.
 // - The implementation is done by the classes that implement the interface.

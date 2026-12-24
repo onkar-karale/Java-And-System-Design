@@ -1,4 +1,4 @@
-package oops_concepts.interfaces;
+package system_design.backend_low_level_design.object_oriented_programming.interfaces;
 
 // By using 'implements', Sony promises to provide bodies for all 5 contract methods.
 public class SonyMusicSystem implements MusicSystem {

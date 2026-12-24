@@ -1,4 +1,4 @@
-package oops_concepts.interfaces;
+package system_design.backend_low_level_design.object_oriented_programming.interfaces;
 
 public interface MusicSystem {
     void play();
