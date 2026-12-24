@@ -1,4 +1,4 @@
-package system_design.backend_low_level_design.java_threads_concurrency_basics.demo1;
+package system_design.backend_low_level_design.multithreading_and_concurrency.ch02_java_threads_concurrency.demo1;
 
 /*
  * CONCURRENCY, PARALLELISM & CPU CORES
@@ -47,7 +47,7 @@ package system_design.backend_low_level_design.java_threads_concurrency_basics.d
 public class Client {
 
     public static void main(String[] args) {
-        System.out.println("Hi from " + Thread.currentThread().getName() + " thread");
+        IO.println("Hi from " + Thread.currentThread().getName() + " thread");
 
         for (int i = 1; i <= 100; i++) {
             // Create a NEW task object on the Heap per iteration -> NO shared mutable state (thread-safe).
@@ -59,7 +59,7 @@ public class Client {
         }
 
         // Often prints BEFORE the 100 threads finish (see Trap #1 below).
-        System.out.println("Bye from " + Thread.currentThread().getName() + " thread");
+        IO.println("Bye from " + Thread.currentThread().getName() + " thread");
     }
 }
 

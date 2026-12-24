@@ -1,4 +1,4 @@
-package system_design.backend_low_level_design.intro_to_threads.running_new_thread;
+package system_design.backend_low_level_design.multithreading_and_concurrency.ch01_intro_to_threads.running_new_thread;
 
 /**
  *  ============================================================================
@@ -91,7 +91,7 @@ package system_design.backend_low_level_design.intro_to_threads.running_new_thre
 public class Client {
     public static void main(String[] args) {
         // By default, this executes sequentially on the "main" thread
-        System.out.println("Hello, World! Running on thread: " + Thread.currentThread().getName());
+        IO.println("Hello, World! Running on thread: " + Thread.currentThread().getName());
 
         int x = 10;
         int y = 20;
@@ -102,7 +102,7 @@ public class Client {
         Thread t = new Thread(hp);
 
         t.start();  // running on thread-0 (new thread created by JVM to execute run() on that seperate thread)
-        System.out.println("Bye World from = " + Thread.currentThread().getName());
+        IO.println("Bye World from = " + Thread.currentThread().getName());
     }
 }
 

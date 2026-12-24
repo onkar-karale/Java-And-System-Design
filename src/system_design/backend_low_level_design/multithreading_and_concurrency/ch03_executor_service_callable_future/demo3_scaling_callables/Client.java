@@ -1,4 +1,4 @@
-package system_design.backend_low_level_design.executor_service_callable_future.demo3;
+package system_design.backend_low_level_design.multithreading_and_concurrency.ch03_executor_service_callable_future.demo3_scaling_callables;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -8,10 +8,10 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
 /*
- * REVISION CHEAT SHEET: SCALING CALLABLES (THE 3-PHASE PATTERN)
+ * SCALING CALLABLES (THE 3-PHASE PATTERN)
  *
  * When submitting multiple Callable tasks, ALWAYS separate submission from collection:
- *   Phase 1 (Submit Loop)  : Submit all tasks asynchronously & store Future<V> in a List.
+ *   Phase 1 (Submit Loop)  : Submit all tasks asynchronously & store Future<V> objects in a collection (like ArrayList<Future<String>> ),.
  *   Phase 2 (Main Work)    : Run unrelated work concurrently while the pool crunches tasks.
  *   Phase 3 (Collect Loop) : Call `promise.get()` on each Future to gather results.
  *
@@ -20,7 +20,7 @@ import java.util.concurrent.Future;
  */
 
 /**
- * DEMO 5: Submit 100 Callable tasks to a 10-thread pool and collect all 100 results.
+ * Submit 100 Callable tasks to a 10-thread pool and collect all 100 results.
  *
  * Expected Output:
  *  - "Unrelated work" prints first.
@@ -40,12 +40,12 @@ public class Client {
         }
 
         // PHASE 2: Main thread does unrelated work while pool threads execute tasks
-        System.out.println("Unrelated work");
+        IO.println("Unrelated work");
 
         // PHASE 3: Collect results in submission order (blocks only if a task isn't done yet)
         for (Future<String> promise : allPromises) {
-            String greeting = promise.get();
-            System.out.println(greeting);
+            String greeting = promise.get();    // Blocks only if this specific task isn't done yet
+            IO.println(greeting);
         }
 
         es.shutdown();

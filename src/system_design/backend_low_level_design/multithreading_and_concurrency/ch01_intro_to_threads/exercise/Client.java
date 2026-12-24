@@ -1,4 +1,4 @@
-package system_design.backend_low_level_design.intro_to_threads.exercise;
+package system_design.backend_low_level_design.multithreading_and_concurrency.ch01_intro_to_threads.exercise;
 
 // A class Client with main method that prints: I am the main class
 // Client class should create a new thread and invoke code in a class called Adder.
@@ -16,7 +16,7 @@ package system_design.backend_low_level_design.intro_to_threads.exercise;
 
 public class Client {
     public static void main(String[] args) {
-        System.out.println("I am the main class");
+        IO.println("I am the main class");
 
         // Create a new thread for Adder
         // new Adder() creates the task object.

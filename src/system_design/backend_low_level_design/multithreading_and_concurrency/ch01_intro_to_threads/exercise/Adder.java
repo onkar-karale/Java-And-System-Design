@@ -1,9 +1,9 @@
-package system_design.backend_low_level_design.intro_to_threads.exercise;
+package system_design.backend_low_level_design.multithreading_and_concurrency.ch01_intro_to_threads.exercise;
 
 public class Adder implements Runnable {
     @Override
     public void run() {
-        System.out.println("I am the Adder class");
+        IO.println("I am the Adder class");
     }
 }
 

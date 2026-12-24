@@ -10,7 +10,7 @@ public class Point {
     }
 
     public void display(){
-        System.out.println("[" + x + ", " + y + "]");
+        IO.println("[" + x + ", " + y + "]");
     }
 }
 

@@ -47,11 +47,11 @@ public class ShallowAndDeepCopy {
         Student s1 = new Student(10, 20, "Riya"); // Heap @123
         Student s2 = s1; // Stack reference copy -> also points to @123
         s2.age = 40;
-        System.out.println("s1.age after s2 change: " + s1.age); // Prints 40 (mutated!)
+        IO.println("s1.age after s2 change: " + s1.age); // Prints 40 (mutated!)
 // --- DEEP COPY ---
         Student s3 = new Student(10, 20, "Kabir"); // Heap @300
         Student s4 = new Student(s3); // Heap @455 (new independent object)
         s4.age = 40;
-        System.out.println("s3.age after s4 change: " + s3.age); // Prints 20 (unchanged!)
+        IO.println("s3.age after s4 change: " + s3.age); // Prints 20 (unchanged!)
         }
 }

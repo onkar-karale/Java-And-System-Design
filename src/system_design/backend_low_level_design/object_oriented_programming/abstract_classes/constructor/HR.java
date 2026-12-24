@@ -10,6 +10,6 @@ public class HR extends Employee {
 
     @Override
     void work() {
-        System.out.println(name + " gives appraisals for " + dailyWorkHours + " hrs/day.");
+        IO.println(name + " gives appraisals for " + dailyWorkHours + " hrs/day.");
     }
 }

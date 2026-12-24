@@ -41,11 +41,11 @@ public class JArrays {
 
         // 2. CREATING AN ARRAY WITH DIFFERENT METHODS:
         int[] productPrice = {29, 49, 19, 99, 15};
-        System.out.println("Item at index 0: $" + productPrice[0]);
+        IO.println("Item at index 0: $" + productPrice[0]);
 
         int[] productPrices;
         productPrices = new int[]{29, 49, 19, 99, 15};
-        System.out.println("First price: $" + productPrices[0]);
+        IO.println("First price: $" + productPrices[0]);
 
         // With 'new' (Fixed size with default values)
         int[] scores = new int[4]; // Allocates 4 slots, all initialized to 0
@@ -104,7 +104,7 @@ public class JArrays {
             }
 
             void display() {
-                System.out.println(id + " " + name + " " + age);
+                IO.println(id + " " + name + " " + age);
             }
         }
 

@@ -1,4 +1,4 @@
-package system_design.backend_low_level_design.executor_service_callable_future.demo2;
+package system_design.backend_low_level_design.multithreading_and_concurrency.ch03_executor_service_callable_future.demo2_callable_and_future;
 
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
@@ -24,22 +24,21 @@ import java.util.concurrent.Future;
 
 // Submit a Callable task, do unrelated work concurrently, then fetch the result.
 public class Client {
-
     public static void main(String[] args) throws ExecutionException, InterruptedException {
         GreetingsCreator task = new GreetingsCreator();
         ExecutorService es = Executors.newFixedThreadPool(10);
 
-        // Non-blocking: immediately returns a Future (promise) while worker runs call().
+        // Non-blocking(Submit Callable): immediately returns a Future (promise) without waiting for call() OR while worker runs call().
         Future<String> promiseOfAGreeting = es.submit(task);
 
         // Unrelated work runs CONCURRENTLY with GreetingsCreator.call()
-        System.out.println("A hello that is not related to the greeting");
+        IO.println("A hello that is not related to the greeting");
         int mult = 2 * 5;
-        System.out.println(mult);
+        IO.println(mult);
 
-        // Potentially blocking: waits ONLY if call() hasn't finished yet.
-        String greeting = promiseOfAGreeting.get();
-        System.out.println(greeting);
+        // Take greeting: Potentially blocking main thread ONLY if call() hasn't finished yet.
+        String greeting = promiseOfAGreeting.get();   // A potentially blocking statement
+        IO.println(greeting);
 
         es.shutdown();
     }

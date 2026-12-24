@@ -6,26 +6,26 @@ public class SonyMusicSystem implements MusicSystem {
     // and Java doesn't allow reducing visibility when overriding.
     @Override
     public void play() {
-        System.out.println("Sony: Playing song with Extra Bass.");
+        IO.println("Sony: Playing song with Extra Bass.");
     }
 
     @Override
     public void pause() {
-        System.out.println("Sony: Song paused.");
+        IO.println("Sony: Song paused.");
     }
 
     @Override
     public void forward(int x) {
-        System.out.println("Sony: Forwarding song by " + x + " seconds.");
+        IO.println("Sony: Forwarding song by " + x + " seconds.");
     }
 
     @Override
     public void rewind(int x) {
-        System.out.println("Sony: Rewinding song by " + x + " seconds.");
+        IO.println("Sony: Rewinding song by " + x + " seconds.");
     }
 
     @Override
     public void setVol(int x) {
-        System.out.println("Sony: Volume set to " + x + "%.");
+        IO.println("Sony: Volume set to " + x + "%.");
     }
 }

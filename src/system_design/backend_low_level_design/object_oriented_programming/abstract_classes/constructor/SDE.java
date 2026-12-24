@@ -10,6 +10,6 @@ public class SDE extends Employee {
 
     @Override
     void work() {
-        System.out.println(name + " writes code for " + dailyWorkHours + " hrs/day.");
+        IO.println(name + " writes code for " + dailyWorkHours + " hrs/day.");
     }
 }

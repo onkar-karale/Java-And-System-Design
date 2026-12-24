@@ -8,11 +8,11 @@ class BackendSDE extends TechEmployee {
 
     @Override
     void work() {
-        System.out.println(name + " designs scalable APIs and databases.");
+        IO.println(name + " designs scalable APIs and databases.");
     }
 
     @Override
     void writeCode() {
-        System.out.println(name + " writes backend code in " + techStack + ".");
+        IO.println(name + " writes backend code in " + techStack + ".");
     }
 }

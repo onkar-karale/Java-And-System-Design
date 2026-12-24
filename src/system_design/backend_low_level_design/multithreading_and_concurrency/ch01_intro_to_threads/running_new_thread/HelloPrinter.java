@@ -1,9 +1,9 @@
-package system_design.backend_low_level_design.intro_to_threads.running_new_thread;
+package system_design.backend_low_level_design.multithreading_and_concurrency.ch01_intro_to_threads.running_new_thread;
 
 public class HelloPrinter implements Runnable {
     @Override
     public void run() {
-        System.out.println("Hello from a new class running on a separate thread = " +
+        IO.println("Hello from a new class running on a separate thread = " +
                 Thread.currentThread().getName());
         int a = 5;
         int b = 2;
@@ -12,7 +12,7 @@ public class HelloPrinter implements Runnable {
     }
 
     void doSomething(){
-        System.out.println("Hello from a new class, doSomething, running on a separate thread = " +
+        IO.println("Hello from a new class, doSomething, running on a separate thread = " +
                 Thread.currentThread().getName());
     }
 }

@@ -137,10 +137,10 @@ public class Constructors {
         // Mutate r1's internal points
         r1.topLeft.x = 999;
 
-        System.out.println("r1 topLeft: (" + r1.topLeft.x + ", " + r1.topLeft.y + ")");
-        System.out.println("r2 topLeft: (" + r2.topLeft.x + ", " + r2.topLeft.y + ")");
-        System.out.println("r1 bottomRight: (" + r1.bottomRight.x + ", " + r1.bottomRight.y + ")");
-        System.out.println("r2 bottomRight: (" + r2.bottomRight.x + ", " + r2.bottomRight.y + ")");
+        IO.println("r1 topLeft: (" + r1.topLeft.x + ", " + r1.topLeft.y + ")");
+        IO.println("r2 topLeft: (" + r2.topLeft.x + ", " + r2.topLeft.y + ")");
+        IO.println("r1 bottomRight: (" + r1.bottomRight.x + ", " + r1.bottomRight.y + ")");
+        IO.println("r2 bottomRight: (" + r2.bottomRight.x + ", " + r2.bottomRight.y + ")");
     }
 }
 

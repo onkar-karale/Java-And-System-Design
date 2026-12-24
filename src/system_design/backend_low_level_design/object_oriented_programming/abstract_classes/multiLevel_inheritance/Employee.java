@@ -9,7 +9,7 @@ public abstract class Employee {
 
     // Concrete method: Shared by everyone
     void markAttendance() {
-        System.out.println(name + " marked attendance.");
+        IO.println(name + " marked attendance.");
     }
 
     // Two abstract methods left for subclasses

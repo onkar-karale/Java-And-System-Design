@@ -18,18 +18,18 @@ public class Car {
     }
 
     void startEngine() {
-        System.out.println("Car: Engine started.");
+        IO.println("Car: Engine started.");
     }
 
     void stopEngine() {
-        System.out.println("Car: Engine stopped.");
+        IO.println("Car: Engine stopped.");
     }
 
     // Delegation: The Car doesn't play the music itself; it forwards the request to whatever object is currently plugged into the 'ms' socket.
     // Note: Calling these while 'ms' is null will throw a NullPointerException.
     void playSong() {
         if (ms == null) {
-            System.out.println("No music system plugged in!");
+            IO.println("No music system plugged in!");
             return;
         }
         ms.play();
@@ -37,7 +37,7 @@ public class Car {
 
     void pauseSong() {
         if (ms == null) {
-            System.out.println("No music system plugged in!");
+            IO.println("No music system plugged in!");
             return;
         }
         ms.pause();
@@ -45,7 +45,7 @@ public class Car {
 
     void forward(int x) {
         if (ms == null) {
-            System.out.println("No music system plugged in!");
+            IO.println("No music system plugged in!");
             return;
 
         }
@@ -54,7 +54,7 @@ public class Car {
 
     void rewind(int x) {
         if (ms == null) {
-            System.out.println("No music system plugged in!");
+            IO.println("No music system plugged in!");
             return;
         }
         ms.rewind(x);
@@ -62,7 +62,7 @@ public class Car {
 
     void setVolume(int x) {
         if (ms == null) {
-            System.out.println("No music system plugged in!");
+            IO.println("No music system plugged in!");
             return;
         }
         ms.setVol(x);

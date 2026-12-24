@@ -68,5 +68,5 @@ public class MethodOverloading {
 // - Method overloading = same method name, different parameter list (type, count, or order).
 // - Decided by the compiler at compile time (Compile-Time Polymorphism).
 // - Changing only the return type does NOT qualify as overloading.
-// - Keeps APIs clean—just like System.out.println() / IO.println(), which are heavily overloaded
+// - Keeps APIs clean—just like IO.println() / IO.println(), which are heavily overloaded
 //   behind the scenes to accept String, int, double, boolean, and Object!

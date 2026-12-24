@@ -77,7 +77,7 @@ public class Interface {
         Car obj = new Car();
         obj.startEngine();
 
-        System.out.println("\n--- Plugging in Sony ---");
+        IO.println("\n--- Plugging in Sony ---");
         // At this point, obj.ms is null. Plugging a SonyMusicSystem object into the MusicSystem reference (Polymorphism).
         SonyMusicSystem sony = new SonyMusicSystem();
         obj.setMusicSystem(sony);      // Loose coupling: Car is not tightly coupled to SonyMusicSystem. We can swap it out for any other MusicSystem implementation at runtime.
@@ -87,7 +87,7 @@ public class Interface {
         obj.setVolume(75);
         obj.forward(30);
 
-        System.out.println("\n--- Swapping to Bose ---");
+        IO.println("\n--- Swapping to Bose ---");
         // At this point, obj.ms is null. Plugging a BoseMusicSystem object into the MusicSystem reference (Polymorphism).
         // LOOSE COUPLING IN ACTION:
         // We swap the entire music system at runtime without modifying a single line in Car.

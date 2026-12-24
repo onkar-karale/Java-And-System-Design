@@ -1,4 +1,4 @@
-package system_design.backend_low_level_design.java_threads_concurrency_basics.demo1;
+package system_design.backend_low_level_design.multithreading_and_concurrency.ch02_java_threads_concurrency.demo1;
 
 public class NumberPrinter implements Runnable { // Step 2 & 3: Task class implementing Runnable
     private int numToPrint; // Instance variable: unique per NumberPrinter object
@@ -7,6 +7,6 @@ public class NumberPrinter implements Runnable { // Step 2 & 3: Task class imple
     }
     @Override
     public void run() { // Step 4 & 5: Code that executes on the new thread
-        System.out.println(numToPrint + " printed by thread = " + Thread.currentThread().getName());
+        IO.println(numToPrint + " printed by thread = " + Thread.currentThread().getName());
     }
 }

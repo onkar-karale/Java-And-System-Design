@@ -13,7 +13,7 @@ public class MultiLevelAbstract {
         dev.work();           // Overridden in BackendSDE (Level 3)
         dev.writeCode();      // Overridden in BackendSDE (Level 3)
 
-        System.out.println("--- Polymorphic References ---");
+        IO.println("--- Polymorphic References ---");
 
         // 2. Level 2 reference: Can call Employee + TechEmployee methods
         TechEmployee techRef = new BackendSDE("Sundar", "Go");

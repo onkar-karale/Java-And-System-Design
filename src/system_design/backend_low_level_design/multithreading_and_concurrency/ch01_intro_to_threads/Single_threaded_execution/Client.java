@@ -1,13 +1,13 @@
-package system_design.backend_low_level_design.intro_to_threads.Single_threaded_execution;
+package system_design.backend_low_level_design.multithreading_and_concurrency.ch01_intro_to_threads.Single_threaded_execution;
 
 public class Client {
     public static void main(String[] args) {
-        System.out.println("Hello World from = " + Thread.currentThread().getName());  // Hello World from = main
+        IO.println("Hello World from = " + Thread.currentThread().getName());  // Hello World from = main
         doSomething();
-        System.out.println("Hello World from = " + Thread.currentThread().getName());
+        IO.println("Hello World from = " + Thread.currentThread().getName());
     }
     static void doSomething(){
-        System.out.println("Hello from a function = " + Thread.currentThread().getName());
+        IO.println("Hello from a function = " + Thread.currentThread().getName());
     }
 }
 // By default, every Java program starts on a single thread named main . Calling a normal method executes it

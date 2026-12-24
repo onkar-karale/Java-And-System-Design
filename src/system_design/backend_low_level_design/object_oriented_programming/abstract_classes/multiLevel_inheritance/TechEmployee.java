@@ -14,7 +14,7 @@ abstract class TechEmployee extends Employee {
     // Overrides ONE method from Level 1
     @Override
     void attendMeetings() {
-        System.out.println(name + " attends daily tech standup.");
+        IO.println(name + " attends daily tech standup.");
     }
 
     // Adds a new abstract method for concrete tech roles

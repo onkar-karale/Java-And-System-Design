@@ -31,7 +31,7 @@ public abstract class Employee {
     // - Inherited and reused as-is by every subclass (SDE, HR, etc.) -> avoids code duplication.
     // - Default access modifier here is PACKAGE-PRIVATE (unlike interfaces, which are implicitly 'public').
     void markAttendance(boolean flag) {
-        System.out.println(name + (flag ? " is present" : " is absent"));
+        IO.println(name + (flag ? " is present" : " is absent"));
     }
 
     // ABSTRACT METHOD (Forced Subclass Behavior):

@@ -11,6 +11,6 @@ public class Welcome {
 
     // HELPER METHODS & VARIABLES (Called from main)
     static void printWelcome(String name, LocalDate date) {
-        System.out.println("Welcome " + name + " | Date: " + date);
+        IO.println("Welcome " + name + " | Date: " + date);
     }
 }

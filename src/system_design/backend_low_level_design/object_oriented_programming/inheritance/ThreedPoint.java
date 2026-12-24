@@ -10,6 +10,6 @@ public class ThreedPoint extends Point {
 
     @Override
     public void display() {
-        System.out.println("[" + x + ", " + y + ", " + z + "]");
+        IO.println("[" + x + ", " + y + ", " + z + "]");
     }
 }

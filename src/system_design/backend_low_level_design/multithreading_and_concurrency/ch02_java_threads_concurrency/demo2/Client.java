@@ -1,4 +1,4 @@
-package system_design.backend_low_level_design.java_threads_concurrency_basics.demo2;
+package system_design.backend_low_level_design.multithreading_and_concurrency.ch02_java_threads_concurrency.demo2;
 
 // Shared State & Race Conditions (The Shared Object Trap)
 
@@ -8,15 +8,23 @@ package system_design.backend_low_level_design.java_threads_concurrency_basics.d
 
 public class Client {
     public static void main(String[] args) {
-        System.out.println("Hi from demo2 " + Thread.currentThread().getName());
+        IO.println("Hi from demo2 " + Thread.currentThread().getName());
         NumberPrinter np = new NumberPrinter(); // SINGLE object created on Heap outside the loop!
         for(int i = 1; i <= 100; i++){
             Thread t = new Thread(np); // Every thread receives the EXACT SAME np object
-            t.start();
+            t.start();     // Causes heavy context switching on limited CPU cores
+
         }
-        System.out.println("Bye from demo2 " + Thread.currentThread().getName());
+        IO.println("Bye from demo2 " + Thread.currentThread().getName());
     }
 }
+
+// Two Subtle Bugs in Demo2:
+// 1. Shared State Race Condition: Client creates only one NumberPrinter object and passes it to all 1,00 threads.
+// Because numToPrint++ is not atomic, multiple threads can read the same value and print duplicate numbers (or skip
+// numbers).
+// 2. main finishes early: "Bye from main" often prints before all 1,00 worker threads finish, because t.start() is
+// asynchronous and returns immediately.
 
 // WHY DEMO 2 BREAKS — LINE-BY-LINE INTERLEAVING TRACE
 // Suppose numToPrint starts at 1 . Look at what happens when threads interleave between L1 ( numToPrint++ ) and L2 ( println ):
