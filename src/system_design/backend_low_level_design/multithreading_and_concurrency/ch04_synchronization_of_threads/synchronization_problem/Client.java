@@ -3,6 +3,19 @@ package system_design.backend_low_level_design.multithreading_and_concurrency.ch
 // The Problem of Synchronization occurs when multiple threads try to access and modify the same shared variable concurrently,
 // making the final value of that variable unpredictable.
 
+// FOR EXAMPLE: Picture one shared whiteboard in a room with the number 10 written on it.
+// You (Adder) are told to add 1. Your friend (Subtractor) is told to subtract 1.
+// Mathematically, 10 + 1 - 1 must equal 10.
+// Now watch what goes wrong if you both do your job in your heads at the same time:
+// You glance at the whiteboard and remember 10. In your head, you calculate 10 + 1 = 11.
+// Before you write 11 on the board, your friend glances at the board—it still says 10. In their head, they calculate 10 - 1 = 9.
+// Your friend reaches the board first and writes 9.
+// You step up right after them and write 11—the number still stuck in your head.
+// The whiteboard ends up showing 11. Your friend's -1 vanished into thin air, even though both of you did perfect math.
+
+// That is the Problem of Synchronization: when two or more threads read and modify the exact same piece of data at the same time,
+// they step on each other's updates and produce a random, wrong final answer.
+
 // Problem Statement:
 // We have a shared integer counter (initialized to 0 in the conceptual diagram, and 10 in the Java demo).
 // Thread 1 ( Adder ) loops from 1 to 10000 and adds i to the counter on every iteration ( c1.val += i ).
@@ -18,13 +31,18 @@ public class Client {
         // Both Adder and Subtractor receive the SAME object reference 'c'
         Adder a = new Adder(c);
         Subtractor s = new Subtractor(c);
+
         Thread t1 = new Thread(a);
         t1.start(); // Launches Adder on a new OS thread
+
         Thread t2 = new Thread(s);
         t2.start(); // Launches Subtractor on another OS thread
-        // Blocks main thread until BOTH t1 and t2 have completely finished their loops
+
+        // join(): this makes sure that the threads have finished their work.
+        // Blocks main thread until BOTH threads t1 and t2 have completely finished their work.
         t1.join();
         t2.join();
+
         // Expected: 10 | Actual: Unpredictable random integer due to Race Condition!
         IO.println(c.val);
     }
@@ -50,7 +68,9 @@ public class Client {
 // t1 and t2 concurrently mutate 4k.val , producing a Synchronization Problem(Race Condition).
 
 // The 4 Conditions That Lead to a Synchronization Problem:
-//   1.Shared Mutable Data: Multiple threads share access to the same memory location (Heap object) and at least one thread writes to it. (Read-only shared data is always thread-safe.)
+//   1.Shared Mutable Data: Multiple threads share access to the same memory location (Heap object) and at least one thread writes to it.
+//   (Read-only shared data is always thread-safe.)
 //   2.Critical Section: The specific section of code that accesses or modifies the shared resource (e.g., c1.val += i and c2.val -= i ).
 //   3.Non-Atomic Operations: The critical section consists of multiple CPU instructions (Read → Modify → Write) that can be interrupted mid-way.
-//   4.Preemption / Concurrent Execution (Race Condition): Multiple threads enter the critical section at the same time (via multicore parallelism or OS preemption), making the output depend on the unpredictable execution order.
+//   4.Preemption / Concurrent Execution (Race Condition): Multiple threads enter the critical section at the same time (via multicore parallelism or OS preemption),
+//   making the output depend on the unpredictable execution order.

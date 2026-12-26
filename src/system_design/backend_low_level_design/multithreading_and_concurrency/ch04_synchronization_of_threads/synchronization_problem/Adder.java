@@ -2,6 +2,7 @@ package system_design.backend_low_level_design.multithreading_and_concurrency.ch
 
 public class Adder implements Runnable {
     Counter c1; // Reference to the shared Counter object on the Heap
+
     Adder(Counter c){
         c1 = c; // Points to the exact same Heap address as Client's 'c' and Subtractor's 'c2'
     }

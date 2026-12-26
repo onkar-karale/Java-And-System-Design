@@ -2,6 +2,7 @@ package system_design.backend_low_level_design.multithreading_and_concurrency.ch
 
 public class Subtractor implements Runnable {
     Counter c2; // Reference to the SAME shared Counter object on the Heap
+
     Subtractor(Counter c){
         c2 = c;
     }
