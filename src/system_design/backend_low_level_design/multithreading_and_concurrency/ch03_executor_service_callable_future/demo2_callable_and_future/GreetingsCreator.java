@@ -3,7 +3,6 @@ package system_design.backend_low_level_design.multithreading_and_concurrency.ch
 import java.util.Random;
 import java.util.concurrent.Callable;
 
-// generic Callable<T> interface, where T is the return type (e.g., Callable<String> ).
 public class GreetingsCreator implements Callable<String> {
     private final Random random = new Random();
 

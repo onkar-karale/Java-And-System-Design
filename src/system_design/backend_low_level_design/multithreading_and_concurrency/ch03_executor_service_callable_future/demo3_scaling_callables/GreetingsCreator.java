@@ -11,7 +11,6 @@ public class GreetingsCreator implements Callable<String> {
         int num = Math.abs(random.nextInt()) % 5; // Generates 0..4
         String threadName = Thread.currentThread().getName();
 
-        // Appends executing worker thread name to prove thread reuse (pool-1-thread-1..10)
         return switch (num) {
             case 0 -> "Hello from " + threadName;
             case 1 -> "Hi from " + threadName;

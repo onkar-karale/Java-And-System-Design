@@ -17,5 +17,3 @@ public class HelloPrinter implements Runnable {
     }
 }
 
-// implements Runnable: Runnable is a Java interface with one method, run().
-// By implementing it, you're saying "this class is a task that can be run by a thread."

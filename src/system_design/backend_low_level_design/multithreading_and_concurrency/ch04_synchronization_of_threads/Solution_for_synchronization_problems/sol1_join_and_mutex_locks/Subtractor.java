@@ -13,10 +13,12 @@ public class Subtractor implements Runnable {
 
     @Override
     public void run() {
-        lock.lock(); // Blocks here if Adder currently holds the lock
+
         for (int i = 1; i <= 10000; i++) {
+            lock.lock(); // Blocks here if Adder currently holds the lock
             c2.val -= i; // Critical Section: safe from Adder interference
+            lock.unlock(); // Release mutex after finishing updates
         }
-        lock.unlock(); // Release mutex after finishing updates
+
     }
 }

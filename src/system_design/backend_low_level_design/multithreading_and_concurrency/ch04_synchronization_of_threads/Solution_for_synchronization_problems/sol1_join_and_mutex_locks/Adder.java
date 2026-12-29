@@ -13,10 +13,11 @@ public class Adder implements Runnable {
 
     @Override
     public void run() {
-        lock.lock();  // Acquire mutex before entering Critical Section
+
         for (int i = 1; i <= 10000; i++) {
+            lock.lock();  // Acquire mutex before entering Critical Section
             c1.val += i; // Critical Section: safe from Subtractor interference
+            lock.unlock(); // Release mutex so Subtractor can proceed
         }
-        lock.unlock(); // Release mutex so Subtractor can proceed
     }
 }

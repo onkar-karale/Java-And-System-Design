@@ -17,13 +17,10 @@ public class MergeSorter implements Callable<List<Integer>> {
 
     @Override
     public List<Integer> call() throws Exception {
-        // Logs which pool thread is handling which subarray
         IO.println(listToSort + " is processed by " + Thread.currentThread().getName());
-        // Base case: a list of 0 or 1 element is already sorted
         if(listToSort.size() <= 1){
             return listToSort;
         }
-        // Split listToSort into two halves
         List<Integer> firstHalf = new ArrayList<>();
         List<Integer> secondHalf = new ArrayList<>();
         for(int i = 0; i < listToSort.size(); i++){
@@ -36,15 +33,8 @@ public class MergeSorter implements Callable<List<Integer>> {
         MergeSorter sorterForLeftHalf = new MergeSorter(es, firstHalf);
         MergeSorter sorterForRightHalf = new MergeSorter(es, secondHalf);
 
-        // SEQUENTIAL (commented out): calling .call() directly runs on the SAME thread—no parallelism!
-        // List<Integer> sortedFirstHalf = sorterForLeftHalf.call();
-        // List<Integer> sortedSecondHalf = sorterForRightHalf.call();
-
-        // PARALLEL: submit BOTH halves to the ExecutorService BEFORE calling .get() on either.
-        // If you called .get() on the first half before submitting the second, it would run sequentially!
         Future<List<Integer>> promiseOfSortedFirstHalf = es.submit(sorterForLeftHalf);
         Future<List<Integer>> promiseOfSortedSecondHalf = es.submit(sorterForRightHalf);
-        // Wait (block) until both child tasks finish and return their sorted halves
         List<Integer> sortedFirstHalf = promiseOfSortedFirstHalf.get();
         List<Integer> sortedSecondHalf = promiseOfSortedSecondHalf.get();
         return createSortedList(sortedFirstHalf, sortedSecondHalf);
@@ -52,7 +42,6 @@ public class MergeSorter implements Callable<List<Integer>> {
 
     private static List<Integer> createSortedList(List<Integer> sortedFirstHalf, List<Integer> sortedSecondHalf) {
         List<Integer> sortedList = new ArrayList<>();
-        // Standard two-pointer merge of two sorted lists
         int i = 0;
         int j = 0;
         int k = 0;
